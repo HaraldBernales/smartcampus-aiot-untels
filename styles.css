@@ -1,0 +1,250 @@
+/* ==========================================================================
+   SmartCampus AIoT — UNTELS Examen Final 2026-II
+   Custom Styles & Design Tokens (paired with Tailwind CSS CDN)
+   ========================================================================== */
+
+:root {
+  --untels-navy: #003366;
+  --untels-blue: #0055a4;
+  --untels-cyan: #06b6d4;
+  --untels-accent: #0284c7;
+  --critical-red: #dc2626;
+  --critical-orange: #ea580c;
+  --surface-bg: #f8fafc;
+  --surface-card: #ffffff;
+  --border-subtle: #e2e8f0;
+  --connector-color: #94a3b8;
+}
+
+.dark {
+  --surface-bg: #0b1120;
+  --surface-card: #111827;
+  --border-subtle: #1e293b;
+  --connector-color: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.25rem;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--surface-bg);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Subtle Hero Grid Pattern */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-subtle-dots {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.dark .bg-subtle-dots {
+  background-image: radial-gradient(rgba(71, 85, 105, 0.35) 1px, transparent 1px);
+}
+
+/* Sticky Scrollspy Active Nav Pill */
+.nav-link.active {
+  background: rgba(2, 132, 199, 0.12);
+  color: #0284c7;
+  font-weight: 600;
+}
+
+.dark .nav-link.active {
+  background: rgba(6, 182, 212, 0.18);
+  color: #22d3ee;
+}
+
+/* WBS / EDT Tree Connectors */
+.wbs-branch-grid {
+  position: relative;
+}
+
+.wbs-level-1-line {
+  position: relative;
+}
+
+.wbs-level-1-line::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 16px;
+  background-color: var(--connector-color);
+}
+
+@media (min-width: 1024px) {
+  .wbs-horizontal-bar::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: 8.33%;
+    right: 8.33%;
+    height: 2px;
+    background-color: var(--connector-color);
+  }
+}
+
+.wbs-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.wbs-card:hover {
+  transform: translateY(-2px);
+}
+
+.wbs-sublist {
+  position: relative;
+  padding-left: 0.85rem;
+}
+
+.wbs-sublist::before {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  top: 0;
+  bottom: 0.75rem;
+  width: 1.5px;
+  background-color: var(--connector-color);
+  opacity: 0.65;
+}
+
+.wbs-subitem {
+  position: relative;
+}
+
+.wbs-subitem::before {
+  content: '';
+  position: absolute;
+  left: -0.6rem;
+  top: 0.85rem;
+  width: 0.6rem;
+  height: 1.5px;
+  background-color: var(--connector-color);
+  opacity: 0.65;
+}
+
+/* Custom Scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.5);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.7);
+}
+
+/* PERT/CPM SVG Node Hover */
+.pert-node {
+  cursor: pointer;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.pert-node:hover rect.node-frame {
+  filter: drop-shadow(0 6px 14px rgba(2, 132, 199, 0.28));
+}
+
+.pert-node.is-critical:hover rect.node-frame {
+  filter: drop-shadow(0 6px 14px rgba(220, 38, 38, 0.35));
+}
+
+.pert-dimmed {
+  opacity: 0.2;
+  transition: opacity 0.25s ease;
+}
+
+/* Likert Radio Styling */
+.likert-option input:checked + span {
+  background: linear-gradient(135deg, #003876, #0284c7);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+  transform: translateY(-1px);
+}
+
+.dark .likert-option input:checked + span {
+  background: linear-gradient(135deg, #0284c7, #06b6d4);
+  color: #0b1120;
+  font-weight: 700;
+}
+
+.likert-option span {
+  transition: all 0.15s ease;
+}
+
+/* Live Demo Simulator Animations */
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.06); }
+}
+
+.pulse-dot {
+  animation: pulseSoft 2s infinite ease-in-out;
+}
+
+@keyframes slideInToast {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.toast-enter {
+  animation: slideInToast 0.25s ease-out forwards;
+}
+
+/* Subtle section reveal */
+.fade-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Video aspect container */
+.video-stage {
+  aspect-ratio: 16 / 9;
+}
+
+/* Emotion Chart smooth transition */
+.cjm-col {
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Print Friendly */
+@media print {
+  header, aside, #themeToggle, #mobileMenuBtn, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .fade-section {
+    opacity: 1 !important;
+    transform: none !important;
+    page-break-inside: avoid;
+  }
+}

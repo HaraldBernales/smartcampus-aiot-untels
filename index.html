@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCampus AIoT | Examen Final Formulación y Evaluación de Proyectos de TI — UNTELS 2026-II</title>
+  <meta name="description" content="Presentación interactiva del Examen Final 2026-II (UNTELS - Ingeniería de Sistemas): SmartCampus AIoT, Plataforma Inteligente para la Gestión de Infraestructura mediante IA e IoT." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v3 Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            untels: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              600: '#0284c7',
+              700: '#0055a4',
+              800: '#003876',
+              900: '#002652',
+              950: '#001a38',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#0b1120] dark:text-slate-100 antialiased selection:bg-cyan-500/25 selection:text-sky-700 dark:selection:text-cyan-200">
+
+  <!-- ==================== STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#0b1120]/85 backdrop-blur-md transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / UNTELS Badge -->
+      <a href="#inicio" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#003366] via-[#0055a4] to-cyan-500 flex items-center justify-center text-white shadow-md shadow-sky-900/20 group-hover:scale-105 transition-transform">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">SmartCampus <span class="text-sky-600 dark:text-cyan-400">AIoT</span></span>
+            <span class="hidden sm:inline-flex text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-cyan-500/15 dark:text-cyan-300">UNTELS</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Examen Final · 2026-II</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-1 text-xs xl:text-[13px] font-medium text-slate-600 dark:text-slate-300">
+        <a href="#resumen" class="nav-link px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Resumen</a>
+        <a href="#edt" class="nav-link px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">1. EDT</a>
+        <a href="#pert" class="nav-link px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">2. Red PERT/CPM</a>
+        <a href="#cjm" class="nav-link px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">3. Journey Map</a>
+        <a href="#video" class="nav-link px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">4. Video Demo</a>
+        <a href="#validacion" class="nav-link px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">5. Validación</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2">
+        <button id="printBtn" type="button" title="Imprimir o guardar en PDF" class="no-print hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span>PDF</span>
+        </button>
+        <button id="themeToggle" type="button" aria-label="Cambiar tema claro/oscuro" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menú" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1120] px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="#resumen" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Resumen Ejecutivo</a>
+      <a href="#edt" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">1. EDT / WBS (4 pts)</a>
+      <a href="#pert" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">2. Diagrama de Red PERT/CPM (4 pts)</a>
+      <a href="#cjm" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">3. Customer Journey Map (4 pts)</a>
+      <a href="#video" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">4. Video Demostrativo (4 pts)</a>
+      <a href="#validacion" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">5. Cuestionario de Validación (4 pts)</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ACADEMIC HEADER ==================== -->
+  <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-[#001f44] via-[#003876] to-[#026aa2] text-white">
+    <div class="absolute inset-0 bg-tech-grid opacity-80 pointer-events-none"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-cyan-400/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-24 w-80 h-80 rounded-full bg-sky-500/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <!-- Institutional Breadcrumb -->
+      <div class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-semibold tracking-wide uppercase text-cyan-200 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-1.5 mb-6">
+        <span>Universidad Nacional Tecnológica de Lima Sur (UNTELS)</span>
+        <span class="opacity-50">|</span>
+        <span>Ingeniería de Sistemas</span>
+        <span class="opacity-50">|</span>
+        <span>Formulación y Evaluación de Proyectos de TI</span>
+        <span class="opacity-50">|</span>
+        <span class="text-white">Examen Final 2026-II</span>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Main Title -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-400/15 text-emerald-200 border border-emerald-300/30">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+              Caso Práctico Resuelto
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md bg-white/10 text-sky-100 border border-white/15">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+              18 de diciembre de 2026
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md bg-white/10 text-sky-100 border border-white/15">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i>
+              Puntaje Total: 20 pts
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12]">
+            SmartCampus <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-sky-200">AIoT</span>
+          </h1>
+          <p class="text-lg sm:text-xl text-sky-100/95 font-medium max-w-3xl leading-relaxed">
+            Plataforma Inteligente para la Gestión de Infraestructura mediante Inteligencia Artificial e Internet de las Cosas (IoT)
+          </p>
+          <p class="text-sm sm:text-base text-sky-200/85 max-w-2xl leading-relaxed">
+            Dashboard académico interactivo que integra los 5 entregables obligatorios del curso: descomposición EDT/WBS, red del cronograma PERT/CPM, Customer Journey Map, demostración audiovisual con storyboard y validación del prototipo.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#edt" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-950/30 transition-all hover:-translate-y-0.5">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+              Explorar Entregables
+            </a>
+            <a href="#video" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm backdrop-blur-sm transition-all">
+              <i data-lucide="play-circle" class="w-4 h-4 text-cyan-300"></i>
+              Ver Demo de la Solución
+            </a>
+          </div>
+        </div>
+
+        <!-- Score & Deliverables Card -->
+        <aside class="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 shadow-2xl">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/15">
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-200">Mapa de Evaluación</span>
+            <span class="font-mono-tech text-xs font-bold bg-cyan-400/20 text-cyan-200 px-2 py-0.5 rounded-md border border-cyan-300/30">20 / 20 pts</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li>
+              <a href="#edt" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/10 transition-colors">
+                <span class="flex items-center gap-2"><i data-lucide="git-branch" class="w-4 h-4 text-cyan-300"></i> 1. EDT / WBS (3 niveles)</span>
+                <span class="font-mono-tech text-cyan-200 font-semibold">4 pts</span>
+              </a>
+            </li>
+            <li>
+              <a href="#pert" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/10 transition-colors">
+                <span class="flex items-center gap-2"><i data-lucide="network" class="w-4 h-4 text-cyan-300"></i> 2. Diagrama Red PERT/CPM</span>
+                <span class="font-mono-tech text-cyan-200 font-semibold">4 pts</span>
+              </a>
+            </li>
+            <li>
+              <a href="#cjm" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/10 transition-colors">
+                <span class="flex items-center gap-2"><i data-lucide="map" class="w-4 h-4 text-cyan-300"></i> 3. Customer Journey Map</span>
+                <span class="font-mono-tech text-cyan-200 font-semibold">4 pts</span>
+              </a>
+            </li>
+            <li>
+              <a href="#video" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/10 transition-colors">
+                <span class="flex items-center gap-2"><i data-lucide="clapperboard" class="w-4 h-4 text-cyan-300"></i> 4. Video + Storyboard</span>
+                <span class="font-mono-tech text-cyan-200 font-semibold">4 pts</span>
+              </a>
+            </li>
+            <li>
+              <a href="#validacion" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/10 transition-colors">
+                <span class="flex items-center gap-2"><i data-lucide="clipboard-check" class="w-4 h-4 text-cyan-300"></i> 5. Encuesta de Validación</span>
+                <span class="font-mono-tech text-cyan-200 font-semibold">4 pts</span>
+              </a>
+            </li>
+          </ul>
+          <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-[11px] text-sky-200/80">
+            <span>Horizonte: <strong class="text-white">18 semanas</strong></span>
+            <span>Actividades: <strong class="text-white">A – K (11)</strong></span>
+            <span>Fases EDT: <strong class="text-white">6</strong></span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+    <!-- ==================== SECCIÓN 1: RESUMEN EJECUTIVO ==================== -->
+    <section id="resumen" class="fade-section scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-cyan-400">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Contexto del Caso Práctico
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+            Resumen Ejecutivo del Proyecto
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md md:text-right">
+          Diagnóstico operativo de centros empresariales y educativos y propuesta de transformación digital mediante IA e IoT.
+        </p>
+      </div>
+
+      <!-- Problemática Actual -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 px-2.5 py-1 rounded-md mb-3">
+              <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Problemática Actual
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Supervisión manual y registros aislados</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              La empresa administradora de centros empresariales y educativos enfrenta dificultades críticas para controlar el consumo de energía, supervisar instalaciones y atender oportunamente fallas en climatización e iluminación.
+            </p>
+          </div>
+          <div class="space-y-3">
+            <div class="flex gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+              <div class="w-8 h-8 rounded-lg bg-rose-100 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                <i data-lucide="zap-off" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">1. Consumo energético elevado</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Sin monitoreo continuo ni identificación de patrones de gasto o picos fuera de horario.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+              <div class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <i data-lucide="wrench" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">2. Mantenimiento reactivo</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Fallas en climatización (HVAC) e iluminación detectadas solo cuando ya afectan el servicio.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+              <div class="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+                <i data-lucide="folder-x" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">3. Información dispersa</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Ausencia de un repositorio centralizado del estado operativo de todas las instalaciones.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+              <div class="w-8 h-8 rounded-lg bg-orange-100 dark:bg-orange-500/15 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
+                <i data-lucide="clock-alert" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">4. Decisiones tardías</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Los administradores carecen de indicadores en tiempo real para optimizar recursos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solución: 4 Pilares + Objetivos -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <!-- Objetivo General -->
+          <div class="bg-gradient-to-br from-[#003366] to-[#0284c7] text-white rounded-2xl p-6 shadow-md">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-200 mb-2">
+              <i data-lucide="target" class="w-4 h-4"></i> Objetivo General del Proyecto
+            </div>
+            <p class="text-sm sm:text-base font-medium leading-relaxed text-sky-50">
+              Formular e implementar <strong>SmartCampus AIoT</strong>, una plataforma integral basada en sensores IoT, analítica en la nube e inteligencia artificial que permita monitorear en tiempo real, predecir fallas en equipos críticos y optimizar el consumo energético de centros empresariales y educativos, transformando el mantenimiento reactivo en predictivo.
+            </p>
+            <div class="grid grid-cols-3 gap-3 mt-5 pt-4 border-t border-white/15 text-center">
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-cyan-300">-20%</div>
+                <div class="text-[11px] text-sky-100/90">Meta ahorro kWh</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-cyan-300">24/7</div>
+                <div class="text-[11px] text-sky-100/90">Telemetría en vivo</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-cyan-300">-45%</div>
+                <div class="text-[11px] text-sky-100/90">Paradas imprevistas</div>
+              </div>
+            </div>
+            <p class="text-[10px] text-sky-200/70 mt-2 text-right">* Metas proyectadas de referencia para la formulación del caso.</p>
+          </div>
+
+          <!-- 4 Pilares Tecnológicos -->
+          <div class="grid sm:grid-cols-2 gap-4 flex-1">
+            <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-sky-400 dark:hover:border-cyan-500 transition-colors shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-500/15 text-sky-700 dark:text-cyan-400 flex items-center justify-center">
+                  <i data-lucide="radio" class="w-5 h-5"></i>
+                </div>
+                <span class="font-mono-tech text-xs font-bold text-slate-400">PILAR 01</span>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Sensores IoT y Edge</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Despliegue de medidores inteligentes de energía, temperatura, iluminación y estado operativo de HVAC/equipos con transmisión continua vía MQTT.
+              </p>
+            </article>
+
+            <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-sky-400 dark:hover:border-cyan-500 transition-colors shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 flex items-center justify-center">
+                  <i data-lucide="cloud" class="w-5 h-5"></i>
+                </div>
+                <span class="font-mono-tech text-xs font-bold text-slate-400">PILAR 02</span>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Plataforma Centralizada</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Backend cloud escalable con broker de mensajería y base de datos de series temporales para recopilar, unificar y visualizar todas las sedes en tiempo real.
+              </p>
+            </article>
+
+            <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-sky-400 dark:hover:border-cyan-500 transition-colors shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 flex items-center justify-center">
+                  <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                </div>
+                <span class="font-mono-tech text-xs font-bold text-slate-400">PILAR 03</span>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Modelos de IA Predictiva</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Algoritmos de detección de anomalías y pronóstico de demanda para identificar patrones anómalos de consumo y anticipar fallas antes del impacto.
+              </p>
+            </article>
+
+            <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-sky-400 dark:hover:border-cyan-500 transition-colors shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+                  <i data-lucide="smartphone" class="w-5 h-5"></i>
+                </div>
+                <span class="font-mono-tech text-xs font-bold text-slate-400">PILAR 04</span>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">App Web / Móvil</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Interfaz ejecutiva para emitir alertas tempranas, generar reportes automáticos y ofrecer recomendaciones accionables de mantenimiento y ahorro.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flujo de Arquitectura AIoT -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Flujo de Valor End-to-End de la Solución</span>
+          <span class="text-[11px] font-mono-tech text-sky-600 dark:text-cyan-400">Edge → Cloud → IA → Acción</span>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 items-center text-center">
+          <div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60">
+            <div class="text-xs font-bold text-sky-700 dark:text-cyan-300">1. Captura IoT</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Energía · Temp · Luz · HVAC</div>
+          </div>
+          <div class="p-3 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800/60">
+            <div class="text-xs font-bold text-cyan-700 dark:text-cyan-300">2. Ingesta Cloud</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">MQTT · API REST · TimescaleDB</div>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60">
+            <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300">3. Motor de IA</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Anomalías · Forecast · Riesgo</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60">
+            <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">4. Decisión Inteligente</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Alertas · KPIs · Reportes</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ENTREGABLE 1: EDT / WBS ==================== -->
+    <section id="edt" class="fade-section scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-cyan-400">
+              <i data-lucide="git-branch" class="w-3.5 h-3.5"></i> Entregable 1
+            </span>
+            <span class="font-mono-tech text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-cyan-500/15 dark:text-cyan-300">4 pts</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+            Estructura de Desglose del Trabajo (EDT / WBS)
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Descomposición jerárquica de 3 niveles orientada a entregables para el proyecto <strong>SmartCampus AIoT</strong>. Haz clic en cualquier paquete para inspeccionar su definición.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button id="wbsExpandAll" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-slate-700 dark:text-slate-200 transition-colors">
+            <i data-lucide="chevrons-down" class="w-3.5 h-3.5"></i> Expandir todo
+          </button>
+          <button id="wbsCollapseAll" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-slate-700 dark:text-slate-200 transition-colors">
+            <i data-lucide="chevrons-up" class="w-3.5 h-3.5"></i> Contraer nivel 3
+          </button>
+        </div>
+      </div>
+
+      <!-- Visual Hierarchical Diagram Container -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-7 shadow-sm bg-subtle-dots">
+        <!-- Root Node (Nivel 0) -->
+        <div class="flex flex-col items-center mb-6">
+          <div class="relative z-10 w-full max-w-md rounded-2xl bg-gradient-to-r from-[#003366] via-[#0055a4] to-[#0284c7] text-white px-6 py-4 shadow-lg text-center border border-sky-400/30">
+            <span class="font-mono-tech text-[10px] uppercase tracking-widest text-cyan-200 block mb-0.5">Nivel 0 · Proyecto Principal</span>
+            <h3 class="text-lg font-extrabold tracking-tight">0.0 SmartCampus AIoT</h3>
+            <p class="text-xs text-sky-100/90 mt-0.5">Gestión Inteligente de Infraestructura mediante IA e IoT</p>
+          </div>
+          <!-- Vertical trunk line down -->
+          <div class="w-0.5 h-6 bg-slate-400/70 dark:bg-slate-500"></div>
+        </div>
+
+        <!-- Level 1 -> Level 2 -> Level 3 Grid (populated by app.js) -->
+        <div id="wbsTreeContainer" class="relative wbs-horizontal-bar pt-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 items-start">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <!-- Interactive Package Detail Panel -->
+        <div id="wbsDetailPanel" class="mt-6 rounded-xl bg-sky-50/80 dark:bg-slate-800/80 border border-sky-200 dark:border-cyan-500/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-lg bg-sky-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="info" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="wbsDetailCode" class="font-mono-tech text-xs font-bold px-2 py-0.5 rounded bg-sky-600 text-white">1.0</span>
+                <h4 id="wbsDetailTitle" class="text-sm font-bold text-slate-900 dark:text-white">Gestión del Proyecto</h4>
+                <span id="wbsDetailRole" class="text-[11px] font-medium px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Resp.: Jefe de Proyecto TI</span>
+              </div>
+              <p id="wbsDetailDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                Haz clic en cualquier bloque del diagrama EDT superior para visualizar su entregable verificable, responsable y criterio de aceptación.
+              </p>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono-tech text-sky-700 dark:text-cyan-300 shrink-0">Regla del 100% · PMBOK</span>
+        </div>
+      </div>
+
+      <!-- Diccionario Resumido EDT -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Diccionario Resumido de la EDT (Paquetes Principales)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Referencia rápida de alcance, entregables tangibles, responsables y criterios de aceptación.</p>
+          </div>
+          <span class="text-[11px] font-mono-tech px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">6 Fases · 18 Subentregables</span>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 uppercase text-[11px] tracking-wider">
+              <tr>
+                <th class="px-4 py-3 font-bold">Código</th>
+                <th class="px-4 py-3 font-bold">Paquete de Trabajo</th>
+                <th class="px-4 py-3 font-bold">Entregables Clave</th>
+                <th class="px-4 py-3 font-bold">Criterio de Aceptación</th>
+                <th class="px-4 py-3 font-bold">Responsable</th>
+              </tr>
+            </thead>
+            <tbody id="wbsDictionaryBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ENTREGABLE 2: DIAGRAMA PERT/CPM ==================== -->
+    <section id="pert" class="fade-section scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-cyan-400">
+              <i data-lucide="network" class="w-3.5 h-3.5"></i> Entregable 2
+            </span>
+            <span class="font-mono-tech text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-cyan-500/15 dark:text-cyan-300">4 pts</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+            Diagrama de Red del Cronograma (PERT / CPM)
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Red de precedencia AON (<em>Activity-on-Node</em>) con relaciones Fin-Inicio (<strong>FS</strong>) para las actividades <strong>A</strong> hasta <strong>K</strong>. Duración expresada en <strong>semanas</strong>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button id="pertShowAllBtn" type="button" class="text-xs font-semibold px-3 py-2 rounded-lg bg-sky-600 text-white shadow-sm transition-colors">
+            Ver todas (A–K)
+          </button>
+          <button id="pertCriticalOnlyBtn" type="button" class="text-xs font-semibold px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-rose-300 dark:border-rose-700/70 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors">
+            Resaltar solo Ruta Crítica
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Duración Total Estimada</div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">18 <span class="text-sm font-semibold text-slate-500">semanas</span></div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">≈ 4.5 meses calendario</div>
+        </div>
+        <div class="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Ruta Crítica (Holgura = 0)</div>
+          <div class="font-mono-tech text-xs sm:text-sm font-extrabold text-rose-700 dark:text-rose-300 mt-1.5 leading-snug">
+            A → C → D → F → G → I → J → K
+          </div>
+          <div class="text-[11px] text-rose-600/80 dark:text-rose-400/80 mt-0.5">8 de 11 actividades críticas</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Rutas Alternas (Con Holgura)</div>
+          <div class="font-mono-tech text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-300 mt-1.5">
+            <div>B → E: <strong>17 sem</strong> (H = 1 sem)</div>
+            <div>B → H: <strong>13 sem</strong> (H = 5 sem)</div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Estructura de Cada Nodo</div>
+          <div class="mt-1.5 grid grid-cols-3 text-center text-[10px] font-mono-tech border border-slate-300 dark:border-slate-700 rounded-lg overflow-hidden">
+            <div class="py-0.5 border-r border-b border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">ES</div>
+            <div class="py-0.5 border-r border-b border-slate-300 dark:border-slate-700 font-bold">ID</div>
+            <div class="py-0.5 border-b border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">EF</div>
+            <div class="col-span-3 py-0.5 border-b border-slate-300 dark:border-slate-700 font-sans font-semibold text-slate-600 dark:text-slate-300">Actividad (Dur.)</div>
+            <div class="py-0.5 border-r border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">LS</div>
+            <div class="py-0.5 border-r border-slate-300 dark:border-slate-700">H</div>
+            <div class="py-0.5 bg-slate-50 dark:bg-slate-800">LF</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Network Canvas -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3 text-xs">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-rose-600 dark:text-rose-400">
+              <span class="w-4 h-1 rounded-full bg-gradient-to-r from-red-600 to-orange-500"></span>
+              Ruta Crítica (H = 0)
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-sky-700 dark:text-cyan-400">
+              <span class="w-4 h-1 rounded-full bg-sky-500"></span>
+              Actividad con Holgura (H &gt; 0)
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i> Dependencia FS (Fin → Inicio)
+            </span>
+          </div>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400 italic">Desplaza horizontalmente en móvil · Haz clic en un nodo</span>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll pb-2">
+          <div id="pertSvgWrapper" class="min-w-[1060px]">
+            <!-- SVG generated dynamically from CPM math engine in app.js -->
+          </div>
+        </div>
+
+        <!-- Selected Node Inspector -->
+        <div id="pertInspector" class="mt-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
+          <div class="flex items-center gap-3">
+            <span id="pertInspId" class="w-9 h-9 rounded-lg bg-rose-600 text-white font-mono-tech font-bold flex items-center justify-center shrink-0">A</span>
+            <div>
+              <div class="font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
+                <span id="pertInspName">Inicio, Acta de Constitución y Requisitos</span>
+                <span id="pertInspBadge" class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">Crítica</span>
+              </div>
+              <div id="pertInspMeta" class="text-xs text-slate-600 dark:text-slate-400 font-mono-tech mt-0.5">
+                Fase 1.0 · Duración: 2 sem · ES: 0 · EF: 2 · LS: 0 · LF: 2 · Holgura: 0 sem
+              </div>
+            </div>
+          </div>
+          <div id="pertInspPred" class="text-xs text-slate-500 dark:text-slate-400 shrink-0">Predecesoras: <strong>Ninguna (Inicio)</strong></div>
+        </div>
+      </div>
+
+      <!-- CPM Summary Table -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Tabla Resumen de Actividades PERT/CPM</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Cálculo verificado con pase hacia adelante (<span class="font-mono-tech">ES/EF</span>) y pase hacia atrás (<span class="font-mono-tech">LS/LF</span>). <span class="font-mono-tech">H = LS - ES = LF - EF</span>.</p>
+          </div>
+          <span class="font-mono-tech text-xs font-bold text-rose-600 dark:text-rose-400">T<sub>total</sub> = 18 semanas</span>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 uppercase text-[11px] tracking-wider">
+              <tr>
+                <th class="px-4 py-3 font-bold">ID</th>
+                <th class="px-4 py-3 font-bold">Actividad</th>
+                <th class="px-4 py-3 font-bold">Fase EDT</th>
+                <th class="px-4 py-3 font-bold text-center">Predec.</th>
+                <th class="px-4 py-3 font-bold text-center">Dur. (sem)</th>
+                <th class="px-4 py-3 font-bold text-center">ES</th>
+                <th class="px-4 py-3 font-bold text-center">EF</th>
+                <th class="px-4 py-3 font-bold text-center">LS</th>
+                <th class="px-4 py-3 font-bold text-center">LF</th>
+                <th class="px-4 py-3 font-bold text-center">Holgura</th>
+                <th class="px-4 py-3 font-bold text-center">Ruta Crítica</th>
+              </tr>
+            </thead>
+            <tbody id="pertTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ENTREGABLE 3: CUSTOMER JOURNEY MAP ==================== -->
+    <section id="cjm" class="fade-section scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-cyan-400">
+              <i data-lucide="map" class="w-3.5 h-3.5"></i> Entregable 3
+            </span>
+            <span class="font-mono-tech text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-cyan-500/15 dark:text-cyan-300">4 pts</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+            Customer Journey Map (CJM)
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Experiencia integral del <strong>Administrador de Infraestructura</strong> antes, durante y después de adoptar <strong>SmartCampus AIoT</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- User Persona Card -->
+      <div class="bg-gradient-to-r from-slate-900 to-[#003876] dark:from-slate-900 dark:to-slate-800 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-cyan-400/20 border border-cyan-300/40 flex items-center justify-center shrink-0">
+            <i data-lucide="user-cog" class="w-7 h-7 text-cyan-300"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-cyan-300">User Persona Principal</span>
+            <h3 class="text-lg sm:text-xl font-bold">Administrador de Infraestructura</h3>
+            <p class="text-xs sm:text-sm text-sky-100/85 max-w-xl">
+              Responsable operativo de sedes empresariales y campus educativos (aulas, oficinas, salas de servidores, HVAC e iluminación). Busca continuidad del servicio, reducción de costos eléctricos y visibilidad ejecutiva en tiempo real.
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center shrink-0">
+          <div class="bg-white/10 rounded-xl px-3 py-2 border border-white/10">
+            <div class="text-xs font-bold text-cyan-200">Meta</div>
+            <div class="text-[11px] text-white/90 mt-0.5">Cero cortes críticos</div>
+          </div>
+          <div class="bg-white/10 rounded-xl px-3 py-2 border border-white/10">
+            <div class="text-xs font-bold text-cyan-200">KPI Clave</div>
+            <div class="text-[11px] text-white/90 mt-0.5">kWh / m² y MTTR</div>
+          </div>
+          <div class="bg-white/10 rounded-xl px-3 py-2 border border-white/10">
+            <div class="text-xs font-bold text-cyan-200">Canal</div>
+            <div class="text-[11px] text-white/90 mt-0.5">Web &amp; App Móvil</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CJM Matrix -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto custom-scroll">
+          <div class="min-w-[1040px]">
+            <!-- Stage Headers -->
+            <div class="grid grid-cols-[170px_repeat(5,1fr)] bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700">
+              <div class="p-4 flex items-center text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Dimensión \ Etapa
+              </div>
+              <div class="p-4 border-l border-slate-200 dark:border-slate-700">
+                <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">ETAPA 1</span>
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1">Descubrimiento / Problema actual</h4>
+              </div>
+              <div class="p-4 border-l border-slate-200 dark:border-slate-700">
+                <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">ETAPA 2</span>
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1">Evaluación / Implementación</h4>
+              </div>
+              <div class="p-4 border-l border-slate-200 dark:border-slate-700">
+                <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">ETAPA 3</span>
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1">Monitoreo Diario (Uso)</h4>
+              </div>
+              <div class="p-4 border-l border-slate-200 dark:border-slate-700">
+                <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">ETAPA 4</span>
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1">Alerta y Mantenimiento Predictivo</h4>
+              </div>
+              <div class="p-4 border-l border-slate-200 dark:border-slate-700">
+                <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">ETAPA 5</span>
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1">Optimización y Reportes</h4>
+              </div>
+            </div>
+
+            <!-- CJM Dynamic Rows + Emotional SVG Curve populated by app.js -->
+            <div id="cjmMatrixBody"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ENTREGABLE 4: VIDEO DEMOSTRATIVO ==================== -->
+    <section id="video" class="fade-section scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-cyan-400">
+              <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i> Entregable 4
+            </span>
+            <span class="font-mono-tech text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-cyan-500/15 dark:text-cyan-300">4 pts</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+            Video Demostrativo de la Solución
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Reproductor responsivo listo para insertar tu enlace de <strong>YouTube / Google Drive</strong> o archivo local <code class="font-mono-tech text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">video.mp4</code>, acompañado de una vista previa interactiva animada y el guion técnico completo.
+          </p>
+        </div>
+
+        <button id="launchDemoBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#003876] to-[#0284c7] hover:from-[#002d60] hover:to-[#0369a1] text-white font-bold text-sm shadow-md shadow-sky-900/20 transition-all shrink-0">
+          <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+          Ver demo
+        </button>
+      </div>
+
+      <!-- Video Module -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+        <!-- Mode Switcher Tabs -->
+        <div class="px-4 sm:px-6 py-3 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist">
+            <button type="button" data-video-tab="simulator" class="video-tab active-tab text-xs font-semibold px-3 py-1.5 rounded-lg bg-sky-600 text-white transition-colors">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 inline mr-1"></i>Demo Interactiva (Preview)
+            </button>
+            <button type="button" data-video-tab="embed" class="video-tab text-xs font-semibold px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors">
+              <i data-lucide="youtube" class="w-3.5 h-3.5 inline mr-1"></i>YouTube / Drive (iframe)
+            </button>
+            <button type="button" data-video-tab="local" class="video-tab text-xs font-semibold px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors">
+              <i data-lucide="film" class="w-3.5 h-3.5 inline mr-1"></i>Archivo Local (video.mp4)
+            </button>
+          </div>
+          <span class="font-mono-tech text-[11px] text-slate-500 dark:text-slate-400">Duración objetivo: 02:30 min · 1080p</span>
+        </div>
+
+        <!-- Tab 1: Interactive Animated Storyboard Simulator -->
+        <div id="videoPanelSimulator" class="video-panel p-4 sm:p-6">
+          <div class="video-stage relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#020c1b] via-[#07203f] to-[#0b3a5d] text-white border border-slate-700/60 shadow-inner flex flex-col justify-between p-5 sm:p-8">
+            <!-- Top Overlay -->
+            <div class="flex items-center justify-between gap-3 z-10">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-mono-tech font-bold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30">
+                  <span class="w-2 h-2 rounded-full bg-rose-400 pulse-dot"></span>
+                  SIMULACIÓN DEMO
+                </span>
+                <span id="simSceneTag" class="text-[11px] sm:text-xs font-mono-tech text-cyan-300">ESCENA 1/6 · 00:00 – 00:25</span>
+              </div>
+              <span class="text-[11px] text-sky-200/80 hidden sm:inline">SmartCampus AIoT · Prototype Walkthrough</span>
+            </div>
+
+            <!-- Dynamic Slide Content -->
+            <div id="simStageContent" class="relative z-10 my-auto py-4 max-w-4xl mx-auto w-full transition-opacity duration-300">
+              <!-- Populated by app.js -->
+            </div>
+
+            <!-- Bottom Controls Bar -->
+            <div class="relative z-10 space-y-2.5">
+              <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                <div id="simProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-sky-400 transition-all duration-500" style="width: 16.66%"></div>
+              </div>
+              <div class="flex items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-2">
+                  <button id="simPrevBtn" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors" title="Escena anterior">
+                    <i data-lucide="skip-back" class="w-4 h-4"></i>
+                  </button>
+                  <button id="simPlayPauseBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold transition-colors">
+                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                    <span>Reproducir</span>
+                  </button>
+                  <button id="simNextBtn" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors" title="Escena siguiente">
+                    <i data-lucide="skip-forward" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <span id="simSceneCounter" class="font-mono-tech text-[11px] text-sky-200">Escena 1 de 6</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: YouTube / Google Drive Iframe Embed -->
+        <div id="videoPanelEmbed" class="video-panel hidden p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="videoUrlInput" type="url" placeholder="Pega un enlace de YouTube o Google Drive (ej. https://www.youtube.com/watch?v=...)" class="flex-1 text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <button id="loadVideoUrlBtn" type="button" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold transition-colors shrink-0">
+              Cargar video
+            </button>
+          </div>
+          <div class="video-stage relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-700/60">
+            <!-- Placeholder ready to swap src directly in HTML if desired -->
+            <iframe
+              id="videoIframe"
+              class="w-full h-full hidden"
+              src=""
+              title="Video Demostrativo SmartCampus AIoT"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+            <div id="videoEmbedPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-slate-300">
+              <div class="w-16 h-16 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center mb-3">
+                <i data-lucide="video" class="w-8 h-8 text-cyan-400"></i>
+              </div>
+              <h4 class="text-base font-bold text-white">Contenedor listo para YouTube o Google Drive</h4>
+              <p class="text-xs sm:text-sm text-slate-400 max-w-md mt-1">
+                Pega tu URL en el campo superior para previsualizarla al instante, o edita el atributo <code class="font-mono-tech text-cyan-300">src</code> de <code class="font-mono-tech text-cyan-300">#videoIframe</code> en <code class="font-mono-tech text-cyan-300">index.html</code> antes de subir a Vercel.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Local MP4 File -->
+        <div id="videoPanelLocal" class="video-panel hidden p-4 sm:p-6 space-y-3">
+          <div class="video-stage rounded-2xl overflow-hidden bg-slate-950 border border-slate-700/60">
+            <video id="localVideoPlayer" class="w-full h-full object-cover" controls preload="metadata">
+              <source src="./video.mp4" type="video/mp4" />
+              Tu navegador no soporta la reproducción de video HTML5.
+            </video>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-sky-500 shrink-0"></i>
+            Para usar un video local, copia tu archivo renombrado como <code class="font-mono-tech px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">video.mp4</code> en la raíz de <code class="font-mono-tech">Examen_Final/</code> junto a <code class="font-mono-tech">index.html</code>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Guion Técnico / Storyboard Resumido -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Guion Técnico / Storyboard Resumido</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Respaldo académico de la estructura audiovisual de presentación (haz clic en una fila para ver la escena en el simulador).</p>
+          </div>
+          <span class="font-mono-tech text-xs px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">6 Escenas · 02:30 min</span>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 uppercase text-[11px] tracking-wider">
+              <tr>
+                <th class="px-4 py-3 font-bold">Escena</th>
+                <th class="px-4 py-3 font-bold">Tiempo</th>
+                <th class="px-4 py-3 font-bold">Narración / Audio (Voice-over)</th>
+                <th class="px-4 py-3 font-bold">Elemento Visual en Pantalla</th>
+              </tr>
+            </thead>
+            <tbody id="storyboardBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ENTREGABLE 5: CUESTIONARIO DE VALIDACIÓN ==================== -->
+    <section id="validacion" class="fade-section scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-cyan-400">
+              <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> Entregable 5
+            </span>
+            <span class="font-mono-tech text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-cyan-500/15 dark:text-cyan-300">4 pts</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+            Cuestionario de Validación del Prototipo
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Instrumento en <strong>escala Likert (1 al 5)</strong> con 10 ítems agrupados en 4 dimensiones y 2 preguntas abiertas para evaluar la aceptación del prototipo SmartCampus AIoT.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button id="surveyFillDemoBtn" type="button" class="text-xs font-semibold px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-slate-700 dark:text-slate-200 transition-colors">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5 inline mr-1"></i>Autocompletar ejemplo
+          </button>
+          <button id="surveyResetBtn" type="button" class="text-xs font-semibold px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-rose-400 text-slate-600 dark:text-slate-300 transition-colors">
+            Limpiar
+          </button>
+        </div>
+      </div>
+
+      <!-- Survey Card -->
+      <form id="validationForm" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <!-- Sticky-like Progress Header -->
+        <div class="px-5 sm:px-6 py-4 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-slate-700 dark:text-slate-200">Progreso de respuesta</span>
+            <span id="surveyProgressText" class="font-mono-tech font-bold text-sky-600 dark:text-cyan-400">0 / 10 ítems Likert · 0 / 2 abiertas</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+            <div id="surveyProgressBar" class="h-full bg-gradient-to-r from-[#003876] via-[#0284c7] to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <span><strong>1:</strong> Totalmente en desacuerdo</span>
+            <span><strong>2:</strong> En desacuerdo</span>
+            <span><strong>3:</strong> Neutral</span>
+            <span><strong>4:</strong> De acuerdo</span>
+            <span><strong>5:</strong> Totalmente de acuerdo</span>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-8">
+          <!-- Perfil del Evaluador -->
+          <div class="grid sm:grid-cols-3 gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <label for="respondentRole" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Rol del evaluador (opcional)</label>
+              <select id="respondentRole" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <option value="Administrador de Infraestructura">Administrador de Infraestructura</option>
+                <option value="Jefe de Mantenimiento">Jefe de Mantenimiento</option>
+                <option value="Supervisor Técnico / HVAC">Supervisor Técnico / HVAC</option>
+                <option value="Docente / Evaluador UNTELS">Docente / Evaluador UNTELS</option>
+                <option value="Gerencia / Dirección">Gerencia / Dirección</option>
+              </select>
+            </div>
+            <div>
+              <label for="respondentSite" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tipo de sede</label>
+              <select id="respondentSite" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <option value="Campus Educativo">Campus Educativo / Universidad</option>
+                <option value="Centro Empresarial">Centro Empresarial / Oficinas</option>
+                <option value="Mixto">Ambos (Educativo y Empresarial)</option>
+              </select>
+            </div>
+            <div>
+              <label for="respondentExp" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Experiencia en gestión</label>
+              <select id="respondentExp" class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <option value="Menos de 2 años">Menos de 2 años</option>
+                <option value="2 a 5 años">2 a 5 años</option>
+                <option value="Más de 5 años">Más de 5 años</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Likert Questions Grouped by 4 Dimensions -->
+          <div id="surveyQuestionsContainer" class="space-y-8">
+            <!-- Populated by app.js -->
+          </div>
+
+          <!-- 2 Open-ended Questions -->
+          <div class="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-5">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-slate-900 dark:bg-cyan-500/20 text-white dark:text-cyan-300 flex items-center justify-center">
+                <i data-lucide="message-square-text" class="w-4 h-4"></i>
+              </span>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Preguntas Abiertas (Retroalimentación Cualitativa)</h3>
+            </div>
+
+            <div>
+              <label for="openQ1" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                11. ¿Qué funcionalidad adicional o indicador priorizaría en la siguiente iteración del prototipo?
+              </label>
+              <textarea id="openQ1" rows="3" placeholder="Ej. Integración con facturación eléctrica por sede, app móvil offline para técnicos..." class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+            </div>
+
+            <div>
+              <label for="openQ2" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                12. ¿Qué barrera técnica u organizacional considera más relevante para la adopción de SmartCampus AIoT?
+              </label>
+              <textarea id="openQ2" rows="3" placeholder="Ej. Resistencia al cambio del personal, presupuesto inicial de sensores, conectividad en sótanos..." class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+            </div>
+          </div>
+
+          <!-- Form Error & Submit -->
+          <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 inline text-emerald-500 mr-1"></i>
+              Simulación 100% frontend: no se almacenan datos personales en servidores externos.
+            </p>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#003876] to-[#0284c7] hover:from-[#002a5c] hover:to-[#0369a1] text-white font-bold text-sm shadow-lg shadow-sky-900/20 transition-all hover:-translate-y-0.5">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Simular envío
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Results Panel (Hidden until simulated submit, plus preview option) -->
+      <div id="surveyResultsPanel" class="hidden bg-white dark:bg-slate-900 border-2 border-emerald-500/40 dark:border-emerald-500/30 rounded-2xl p-5 sm:p-7 shadow-md space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">¡Validación simulada registrada con éxito!</h3>
+              <p id="resultsMetaSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Comparativa de tu evaluación frente a un piloto referencial de ejemplo (n = 24 encuestados).</p>
+            </div>
+          </div>
+          <div class="text-left sm:text-right">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Promedio General</div>
+            <div id="resultsOverallScore" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">4.60 <span class="text-sm font-medium text-slate-500">/ 5.0</span></div>
+            <span id="resultsVerdictBadge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 mt-1">Alta aceptación</span>
+          </div>
+        </div>
+
+        <!-- Dimension Bars -->
+        <div id="resultsDimensionsChart" class="space-y-4">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Open Feedback Summary -->
+        <div id="resultsOpenSummary" class="grid sm:grid-cols-2 gap-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Benchmark Preview Notice -->
+      <div class="text-center">
+        <button id="showSampleResultsBtn" type="button" class="text-xs font-semibold text-sky-600 dark:text-cyan-400 hover:underline">
+          ¿Deseas ver un ejemplo rápido de resultados de validación sin llenar los 10 ítems? Clic aquí
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#080d1a]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-slate-900 dark:text-white">SmartCampus <span class="text-sky-600 dark:text-cyan-400">AIoT</span></span>
+            <span class="text-xs text-slate-400">·</span>
+            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">UNTELS 2026-II</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Universidad Nacional Tecnológica de Lima Sur · Carrera Profesional de Ingeniería de Sistemas · Formulación y Evaluación de Proyectos de TI
+          </p>
+        </div>
+
+        <!-- Optional Editable Student Card (stored locally in browser) -->
+        <div class="no-print bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold text-slate-600 dark:text-slate-300"><i data-lucide="user-pen" class="w-3.5 h-3.5 inline mr-1"></i>Datos del estudiante:</span>
+          <input id="studentNameInput" type="text" placeholder="Nombre y Apellidos" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-xs w-44 focus:outline-none focus:ring-1 focus:ring-sky-500" />
+          <input id="studentCodeInput" type="text" placeholder="Código UNTELS" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-xs w-32 focus:outline-none focus:ring-1 focus:ring-sky-500" />
+          <span id="studentSavedBadge" class="hidden text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">Guardado</span>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+        <span>Examen Final — 18 de diciembre de 2026 (19:00 h – 20:40 h) · Evaluación: 20 puntos</span>
+        <span>Desarrollado con HTML5 · Tailwind CSS · JavaScript Vanilla · Listo para Vercel</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Application Script -->
+  <script src="./app.js"></script>
+</body>
+</html>
